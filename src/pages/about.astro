@@ -4,7 +4,18 @@ import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
 import More from '../components/More.astro';
 
-const pillars = [
+type Pillar = {
+  num: string;
+  tag: string;
+  title: string;
+  href: string;
+  link: string;
+  paras: string[];
+  label: string;
+  items: { text: string; href?: string }[];
+};
+
+const pillars: Pillar[] = [
   {
     num: '01', tag: 'Sthitha Exodia', title: 'Post-Quantum Security', href: '/exodia', link: 'Explore Sthitha Exodia',
     paras: [
@@ -20,7 +31,21 @@ const pillars = [
     ],
   },
   {
-    num: '02', tag: 'Sthitha Academy', title: 'Quantum Education', href: '/academy', link: 'Explore Sthitha Academy',
+    num: '02', tag: 'Application Security', title: 'Web Application VAPT', href: '/vapt', link: 'Explore VAPT Services',
+    paras: [
+      'Web applications handle sensitive information and support important services, making it essential to identify security weaknesses before they can be exploited.',
+      'Our Web Application Vulnerability Assessment and Penetration Testing (VAPT) service combines automated assessment techniques with manual testing to validate findings, explain risk and provide practical remediation guidance.',
+    ],
+    label: 'Assessment Focus',
+    items: [
+      { text: 'Authentication and access control testing' },
+      { text: 'Input validation and injection testing' },
+      { text: 'Security configuration and data exposure checks' },
+      { text: 'Risk-based reporting and remediation guidance' },
+    ],
+  },
+  {
+    num: '03', tag: 'Sthitha Academy', title: 'Quantum Education', href: '/academy', link: 'Explore Sthitha Academy',
     paras: [
       'Quantum computing introduces concepts that can be challenging to approach without a clear foundation. Sthitha Academy provides learning resources designed to help learners understand the fundamentals and explore important quantum computing concepts.',
       'Our current course offerings include an introductory quantum computing crash course and a beginner-focused course in Malayalam.',
@@ -32,7 +57,7 @@ const pillars = [
     ],
   },
   {
-    num: '03', tag: 'Research & Innovation', title: 'Exploring Quantum Technologies', href: '/research', link: 'Explore Research & Innovation',
+    num: '04', tag: 'Research & Innovation', title: 'Exploring Quantum Technologies', href: '/research', link: 'Explore Research & Innovation',
     paras: [
       'Research and technical exploration are important to understanding how quantum technologies work and where they may be useful.',
       'Sthitha explores areas including quantum computing, quantum algorithms and quantum machine learning. This area of work focuses on technical learning, experimentation and examining emerging approaches to computation.',
@@ -84,15 +109,15 @@ const audience = [
         <span class="eyebrow">Who We Are</span>
         <h2 data-reveal>A Company Focused on the Quantum Era</h2>
         <p class="body" data-fade style="--d:200ms">Quantum technologies are opening new areas of exploration in computing, cybersecurity and scientific research. Understanding these developments requires technical knowledge, continued learning and preparation for the changes they may bring.</p>
-        <p class="body" data-fade style="--d:280ms">Sthitha Quantum Innovations brings together three areas of work: <a href="/exodia"><b>Sthitha Exodia</b></a> for post-quantum security, <a href="/academy"><b>Sthitha Academy</b></a> for quantum education, and <a href="/research"><b>Research &amp; Innovation</b></a> for exploring quantum computing and related technologies.</p>
+        <p class="body" data-fade style="--d:280ms">Sthitha Quantum Innovations brings together four areas of work: <a href="/exodia"><b>Sthitha Exodia</b></a> for post-quantum security, <a href="/vapt"><b>Web Application VAPT</b></a> for application security testing, <a href="/academy"><b>Sthitha Academy</b></a> for quantum education, and <a href="/research"><b>Research &amp; Innovation</b></a> for exploring quantum computing and related technologies.</p>
         <p class="body" data-fade style="--d:360ms">Our focus is on learning, technical exploration and building a stronger understanding of the opportunities and challenges associated with the quantum era.</p>
       </div>
       <figure class="media" data-fade>
-        <img src="/assets/images/company-story-image.webp" alt="Sthitha Quantum Innovations initiatives in quantum computing, post-quantum security and quantum education." width="600" height="380" loading="lazy" />
+        <img src="/assets/images/company-story-image.webp" alt="Sthitha Quantum Innovations initiatives in quantum computing, post-quantum security, web application security and quantum education." width="600" height="380" loading="lazy" />
         <figcaption>
           <span class="eyebrow">One Company</span>
-          <strong>Three areas of work</strong>
-          <span>Sthitha Exodia · Sthitha Academy · Research &amp; Innovation</span>
+          <strong>Four areas of work</strong>
+          <span>Sthitha Exodia · Web Application VAPT · Sthitha Academy · Research &amp; Innovation</span>
         </figcaption>
       </figure>
     </section>

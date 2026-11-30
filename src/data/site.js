@@ -1,5 +1,5 @@
 // One place for the facts the pages share. Sthitha Quantum Innovations is the parent brand;
-// Sthitha Exodia, Sthitha Academy and Research & Innovation sit underneath it.
+// its work includes quantum security, application security, education and research.
 import crashCourseImage from '../assets/courses/quantum-computing-crash-course.jpg';
 import malayalamImage from '../assets/courses/quantum-computing-malayalam.jpg';
 
@@ -24,6 +24,15 @@ export const company = {
 };
 
 export const areas = [
+  {
+    key: 'vapt',
+    name: 'Web Application VAPT',
+    title: 'Application Security Testing',
+    href: '/vapt',
+    summary: 'Assess web application security with scoped testing, validated findings and practical remediation guidance.',
+    short: 'Web application vulnerability assessment and penetration testing.',
+    link: 'Explore VAPT Services',
+  },
   {
     key: 'exodia',
     name: 'Sthitha Exodia',

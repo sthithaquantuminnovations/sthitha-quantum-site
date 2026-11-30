@@ -9,6 +9,7 @@ const enquiryTypes = [
   'Quantum Education',
   'Research & Innovation',
   'Post-Quantum Security',
+  'Web Application VAPT',
   'Partnerships & Collaboration',
   'Events & Community',
   'Other',
@@ -16,6 +17,7 @@ const enquiryTypes = [
 
 const work = [
   { tag: 'Sthitha Exodia', title: 'Post-Quantum Security', text: 'Learn about our focus on post-quantum security and quantum-safe migration.', href: '/exodia', link: 'Explore Sthitha Exodia' },
+  { tag: 'Application Security', title: 'Web Application VAPT', text: 'Identify and assess security weaknesses in web applications with practical remediation guidance.', href: '/vapt', link: 'Explore VAPT Services' },
   { tag: 'Sthitha Academy', title: 'Quantum Education', text: 'Explore our quantum computing courses and learning resources.', href: '/academy', link: 'Explore Courses' },
   { tag: 'Research & Innovation', title: 'Quantum Research', text: 'Discover our areas of interest in quantum computing, quantum algorithms and quantum machine learning.', href: '/research', link: 'Explore Research' },
 ];
@@ -120,15 +122,16 @@ const social = company.social.filter((s) => s.href);
   import '../scripts/contact-form.js';
   // Pre-select the enquiry type when arriving from a link such as /contact?topic=exodia.
   // Older short names map onto the current enquiry types.
-  const select = document.querySelector('[data-topic-select]');
-  const alias = {
+  const select = document.querySelector<HTMLSelectElement>('[data-topic-select]');
+  const alias: Record<string, string> = {
     exodia: 'Post-Quantum Security',
+    vapt: 'Web Application VAPT',
     academy: 'Quantum Education',
     research: 'Research & Innovation',
     partnerships: 'Partnerships & Collaboration',
     'general enquiries': 'General Enquiry',
   };
-  const choose = (name) => {
+  const choose = (name: string | null) => {
     if (!select || !name) return;
     const wanted = (alias[name.toLowerCase()] || name).toLowerCase();
     const match = [...select.options].find((o) => o.value.toLowerCase() === wanted);
