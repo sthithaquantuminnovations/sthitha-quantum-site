@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { areas, courses, company } from '../data/site.js';
 
 const columns = [
-  { title: 'Our Work', links: areas.map((a) => ({ label: a.name, href: a.href })) },
+  { title: 'Our Work', links: [...areas.map((a) => ({ label: a.name, href: a.href })), { label: 'Cyber Security Consultancy', href: '/cyber-security-consultancy' }] },
   { title: 'Sthitha Academy', links: courses.map((c) => ({ label: c.title, href: c.href })) },
   {
     title: 'Company',
