@@ -1,0 +1,231 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
+
+const coverage = [
+  { icon: 'id', title: 'Authentication and access control', text: 'Login, account recovery, session roles, privilege escalation and IDOR risks.' },
+  { icon: 'code', title: 'Input validation and injection', text: 'SQL injection, cross-site scripting (XSS), CSRF, parameter manipulation and other relevant injection risks.' },
+  { icon: 'clock', title: 'Session management', text: 'Session security, cookie settings, expiration, invalidation and session fixation.' },
+  { icon: 'gauge', title: 'Security configuration', text: 'HTTP security headers, TLS configuration, information disclosure, exposed files and misconfigurations.' },
+  { icon: 'file', title: 'File uploads and data security', text: 'File handling, upload controls, access permissions and sensitive information exposure.' },
+  { icon: 'route', title: 'Business logic and client-side security', text: 'Application workflows, unauthorized functionality, abuse scenarios and browser-side weaknesses.' },
+];
+
+const methodology = [
+  { n: '01', icon: 'scan', title: 'Define the scope', text: 'Agree on the target application, boundaries, requirements and testing constraints before work begins.' },
+  { n: '02', icon: 'globe', title: 'Gather information', text: 'Map application functionality, entry points, architecture and relevant user workflows.' },
+  { n: '03', icon: 'gauge', title: 'Assess vulnerabilities', text: 'Use appropriate automated checks to identify potential weaknesses and configuration issues.' },
+  { n: '04', icon: 'code', title: 'Test manually', text: 'Validate findings and assess authentication, access control, sessions, inputs and business logic.' },
+  { n: '05', icon: 'activity', title: 'Assess risk', text: 'Confirm findings, prioritize severity and explain likely technical and business impact.' },
+  { n: '06', icon: 'file', title: 'Report and retest', text: 'Provide evidence and practical remediation guidance, then verify agreed fixes through retesting.' },
+];
+
+const deliverables = [
+  'Executive summary of security status and key business risks',
+  'Detailed technical VAPT report with validated findings and severity ratings',
+  'Proof-of-concept evidence and vulnerability reproduction steps',
+  'Risk and business impact assessment',
+  'Practical remediation recommendations for each finding',
+  'Retest report for agreed fixes and scope',
+];
+
+const audiences = [
+  { icon: 'users', title: 'Startups and growing businesses' },
+  { icon: 'cloud', title: 'SaaS and e-commerce platforms' },
+  { icon: 'coins', title: 'Financial technology applications' },
+  { icon: 'layers', title: 'Enterprise web applications' },
+  { icon: 'id', title: 'Customer portals and business systems' },
+  { icon: 'shield', title: 'Organisations handling sensitive information' },
+];
+---
+
+<Base
+  title="Web Application VAPT | Sthitha Quantum Innovations"
+  description="Identify and assess web application vulnerabilities with scope-driven testing, manual validation, clear risk ratings and actionable remediation guidance."
+>
+  <div class="frame">
+    <section class="page-hero">
+      <div class="page-hero-body">
+        <div>
+          <span class="eyebrow">Application Security</span>
+          <h1 data-reveal>Secure Your Web Applications Before Attackers Find the Weaknesses</h1>
+          <p class="page-hero-lede" data-fade style="--d:250ms">Modern web applications handle sensitive information, business transactions and critical operations. Our Web Application Vulnerability Assessment and Penetration Testing (VAPT) service helps identify, assess and validate security weaknesses, then gives your team practical steps to address them.</p>
+          <div class="hero-actions" data-fade style="--d:350ms">
+            <a class="btn btn-light" href="/contact?topic=vapt">Request a VAPT Assessment</a>
+            <a class="btn btn-dark" href="#coverage">What We Test</a>
+          </div>
+        </div>
+        <div class="page-hero-visual" aria-hidden="true"><canvas data-visual="vapt"></canvas></div>
+      </div>
+    </section>
+
+    <section class="split top">
+      <div>
+        <span class="eyebrow">Identify · Understand · Strengthen</span>
+        <h2 data-reveal>Find the weaknesses that matter to your application</h2>
+      </div>
+      <div>
+        <p class="body" style="margin-top:0" data-fade>We combine automated security assessment techniques with manual penetration testing to uncover potential vulnerabilities and evaluate their impact.</p>
+        <p class="body" data-fade style="--d:90ms">Every assessment is tailored to the application's functionality and the agreed scope. Findings are validated, prioritized by risk and documented with evidence and remediation guidance for your team.</p>
+        <ul class="ticks" data-fade style="--d:180ms">
+          <li>Scope-driven testing guided by recognised OWASP application security practices</li>
+          <li>Automated checks combined with manual validation</li>
+          <li>Actionable findings with severity, impact and remediation advice</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="coverage">
+      <div class="section-head">
+        <span class="eyebrow">Assessment Coverage</span>
+        <h2 data-reveal>What We Test</h2>
+        <p data-fade style="--d:200ms">We assess the security areas most relevant to your web application's design, functionality and agreed engagement scope.</p>
+      </div>
+      <div class="cells vapt-test-grid">
+        {coverage.map((item, i) => (
+          <article class="cell vapt-test-card" data-fade style={`--d:${(i % 3) * 80}ms`}>
+            <div class="cell-num"><span>{String(i + 1).padStart(2, '0')}</span><span>Testing area</span></div>
+            <div class="vapt-test-copy">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+            <div class="vapt-test-art" aria-hidden="true">
+              <span class="vapt-test-orbit orbit-one"></span>
+              <span class="vapt-test-orbit orbit-two"></span>
+              <Icon name={item.icon} class="vapt-test-icon" />
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="section-note" data-fade>Testing coverage is tailored to the application's architecture and agreed scope.</p>
+    </section>
+
+    <section class="section vapt-methodology">
+      <div class="section-head vapt-method-head">
+        <span class="eyebrow">How We Work</span>
+        <h2 data-reveal>A structured VAPT methodology</h2>
+        <p data-fade style="--d:200ms">A clear process takes the assessment from agreed boundaries through validated findings and follow-up.</p>
+      </div>
+      <div class="cells vapt-method-grid">
+        {methodology.map((step, i) => (
+          <article class="cell vapt-method-card" data-fade style={`--d:${(i % 3) * 80}ms`}>
+            <div class="vapt-method-meta"><span>{step.n}</span><span>Assessment stage</span></div>
+            <div class="vapt-method-icon"><Icon name={step.icon} /></div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="section-note vapt-method-note" data-fade>Testing begins after written authorization and agreement on the target, boundaries, accounts, testing windows and restrictions.</p>
+    </section>
+
+    <section class="split top">
+      <div>
+        <span class="eyebrow">Clear, Useful Reporting</span>
+        <h2 data-reveal>What You Receive</h2>
+        <p class="body" data-fade>More than scanner output: a report your decision-makers can understand and your technical team can act on.</p>
+      </div>
+      <div>
+        <ul class="ticks" data-fade>
+          {deliverables.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Who It Helps</span>
+        <h2 data-reveal>For teams responsible for web applications and sensitive information</h2>
+        <p data-fade style="--d:200ms">Web Application VAPT can support organisations at different stages, from growing products to established enterprise systems.</p>
+      </div>
+      <div class="cells">
+        {audiences.map((audience, i) => (
+          <div class="cell" data-fade style={`--d:${(i % 3) * 80}ms`}>
+            <Icon name={audience.icon} class="lead" />
+            <h3>{audience.title}</h3>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <Cta
+    title="Strengthen Your Application Security"
+    text="Identify security weaknesses before they can be exploited. Contact our cybersecurity team to discuss your application and assessment requirements."
+  >
+    <a class="btn btn-light" href="/contact?topic=vapt">Request a VAPT Assessment</a>
+    <a class="btn btn-dark" href="/contact?topic=vapt">Contact Our Security Team</a>
+  </Cta>
+</Base>
+
+<style>
+  /* VAPT page: shared card grids with page-specific testing art and methodology details. */
+  .cells.vapt-test-grid, .cells.vapt-method-grid {
+    border: 0;
+    gap: 14px;
+    padding-inline: var(--pad);
+  }
+  .cells.vapt-test-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cells.vapt-method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .cells.vapt-test-grid > .vapt-test-card,
+  .cells.vapt-method-grid > .vapt-method-card {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .cells.vapt-test-grid > .vapt-test-card {
+    position: relative;
+    isolation: isolate;
+    min-height: 294px;
+    overflow: hidden;
+    padding: 25px 24px 28px;
+    background: radial-gradient(ellipse at 88% 82%, rgba(50, 132, 224, .14), transparent 42%), linear-gradient(145deg, rgba(255, 255, 255, .025), transparent 56%), var(--bg);
+    transition: border-color 300ms ease, background-color 300ms ease, transform 300ms ease;
+  }
+  .cells.vapt-test-grid > .vapt-test-card:hover { transform: translateY(-3px); border-color: rgba(104, 174, 255, .48); background-color: var(--bg-2); }
+  .vapt-test-card .cell-num { position: relative; z-index: 2; color: var(--dim); }
+  .vapt-test-copy { position: relative; z-index: 2; max-width: 76%; margin-top: 30px; }
+  .vapt-test-copy h3 { margin: 0; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+  .vapt-test-copy p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .vapt-test-art { position: absolute; z-index: 1; right: 19px; bottom: 17px; width: 132px; aspect-ratio: 1; display: grid; place-items: center; color: #79baff; opacity: .72; transition: opacity 300ms ease, transform 400ms ease; }
+  .vapt-test-card:hover .vapt-test-art { opacity: 1; transform: scale(1.06); }
+  .vapt-test-icon { position: relative; z-index: 1; width: 54px; height: 54px; color: #8cc7ff; stroke-width: 1.15; filter: drop-shadow(0 0 14px rgba(65, 151, 255, .34)); }
+  .vapt-test-orbit { position: absolute; display: block; border: 1px solid rgba(105, 177, 255, .26); border-radius: 50%; }
+  .vapt-test-art .orbit-one { inset: 13px; }
+  .vapt-test-art .orbit-two { inset: 0; border-style: dashed; opacity: .55; }
+
+  .vapt-method-head { text-align: left; }
+  .vapt-method-head .eyebrow { display: block; margin-bottom: 18px; padding: 0; border: 0; color: var(--dim); font-size: 12px; letter-spacing: .06em; }
+  .cells.vapt-method-grid > .vapt-method-card {
+    min-height: 205px;
+    padding: 23px 24px 25px;
+    border-color: rgba(255, 255, 255, .075);
+    border-radius: 3px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, .025), transparent 62%), #0d0d0d;
+    transition: border-color 250ms ease, background-color 250ms ease;
+  }
+  .cells.vapt-method-grid > .vapt-method-card:hover { border-color: rgba(90, 164, 255, .48); background-color: #11100f; }
+  .vapt-method-meta { display: flex; justify-content: space-between; margin-bottom: 17px; color: var(--dim); font: 12px/1.3 var(--mono); }
+  .vapt-method-icon { width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 19px; border: 1px solid rgba(90, 164, 255, .58); border-radius: 2px; background: rgba(90, 164, 255, .09); color: #82bdff; }
+  .vapt-method-icon .icon { width: 18px; height: 18px; stroke-width: 1.7; }
+  .vapt-method-card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; }
+  .vapt-method-card p { margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .vapt-method-note { margin-inline: var(--pad); }
+
+  @media (max-width: 1000px) {
+    .cells.vapt-test-grid, .cells.vapt-method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vapt-test-copy { max-width: 78%; }
+  }
+  @media (max-width: 620px) {
+    .cells.vapt-test-grid, .cells.vapt-method-grid { grid-template-columns: 1fr; gap: 10px; }
+    .cells.vapt-test-grid > .vapt-test-card { min-height: 260px; padding: 22px 20px; }
+    .vapt-test-copy { max-width: 76%; margin-top: 26px; }
+    .vapt-test-art { right: 14px; bottom: 14px; width: 112px; }
+    .cells.vapt-method-grid > .vapt-method-card { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vapt-test-card, .vapt-test-art, .vapt-method-card { transition: none; }
+  }
+</style>
+

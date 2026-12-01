@@ -1,0 +1,362 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/site.js';
+
+const audience = [
+  { icon: 'landmark', title: 'Company Owners', text: 'You are responsible for the business and want to know where it stands on security without needing to be a technical expert.' },
+  { icon: 'zap', title: 'Founders', text: 'You are building fast and want to put the right protections in place early, before a problem becomes expensive.' },
+  { icon: 'users', title: 'Directors', text: 'You need a clear, honest view of security risk so you can make informed decisions and answer to your board, clients or partners.' },
+  { icon: 'chart', title: 'Growing Businesses', text: 'More staff, more tools and more data bring more risk. You want security to keep pace as the company grows.' },
+];
+
+const threats = [
+  { icon: 'key', title: 'Ransomware', text: 'Criminals lock your files and systems, then demand payment to unlock them. A single attack can stop the whole business for days.' },
+  { icon: 'mail', title: 'Phishing and Email Fraud', text: 'Fake emails trick staff into sharing passwords or paying fake invoices. Many of these look exactly like messages from people you trust.' },
+  { icon: 'play', title: 'AI Deepfake and Voice-Clone Scams', text: 'Attackers now use AI to copy the voice or face of a senior person and ask staff to move money or share sensitive information.' },
+  { icon: 'cloud', title: 'Cloud and Data Leaks', text: 'A wrongly shared folder or poorly set-up cloud service can expose customer records and business data to anyone on the internet.' },
+  { icon: 'share', title: 'Vendor and Supply-Chain Attacks', text: 'Attackers break in through a supplier, software provider or partner who has access to your systems, rather than attacking you directly.' },
+  { icon: 'atom', title: 'Quantum-Era Risks to Encryption', text: 'Future quantum computers may break the encryption that protects data today. Sensitive data stolen now could be read later.' },
+];
+
+const vulnerabilities = [
+  { title: 'Weak Passwords and No Multi-Factor Authentication', text: 'Reused or simple passwords, with no second check at login, are still the easiest way into most businesses.' },
+  { title: 'Outdated Software', text: 'Computers, phones and applications that are not kept up to date leave known security gaps open for attackers.' },
+  { title: 'Misconfigured Cloud and Websites', text: 'Default settings, open storage and forgotten admin pages can quietly expose your business online.' },
+  { title: 'Untrained Staff', text: 'Without basic awareness, even careful employees can click a harmful link or fall for a convincing scam.' },
+  { title: 'Missing Backups', text: 'Without reliable, tested backups, a ransomware attack or hardware failure can mean losing important data for good.' },
+];
+
+const areas = [
+  { icon: 'id', title: 'Access and Accounts', text: 'Who can access what, how logins are protected and whether former staff still have access.' },
+  { icon: 'mail', title: 'Email', text: 'How well your email is protected against phishing, spoofing and invoice fraud.' },
+  { icon: 'cpu', title: 'Devices and Network', text: 'Laptops, phones, Wi-Fi and office networks, and whether they are kept secure and up to date.' },
+  { icon: 'cloud', title: 'Cloud and Applications', text: 'The online services and business software you rely on, and how they are set up.' },
+  { icon: 'database', title: 'Data and Backups', text: 'Where your important data lives, who can see it and whether you could recover it after an incident.' },
+  { icon: 'plug', title: 'Vendors', text: 'The suppliers and partners connected to your business, and the risk they may bring.' },
+  { icon: 'users', title: 'Employee Awareness', text: 'How prepared your team is to spot scams and handle information safely.' },
+  { icon: 'checks', title: 'Compliance and Incident Response', text: 'Your obligations around data protection, and what your business would do if something went wrong.' },
+  { icon: 'shield', title: 'Encryption and Quantum Readiness', text: 'How your data is encrypted today, and how to prepare for the post-quantum era.' },
+];
+
+const steps = [
+  { n: '01', title: 'Book', text: 'Choose a convenient time using the form below. It takes less than two minutes.' },
+  { n: '02', title: 'Discuss', text: 'We meet one-to-one to understand your business, how you work and what concerns you most.' },
+  { n: '03', title: 'Assess', text: 'We review the key areas of your security and identify the most important risks and gaps.' },
+  { n: '04', title: 'Action Plan', text: 'You receive clear, prioritised recommendations that you and your team can act on.' },
+];
+
+const deliverables = [
+  { icon: 'gauge', title: 'Risk Summary', text: 'A plain-language overview of where your business is exposed and how serious each risk is.' },
+  { icon: 'checks', title: 'Priority Fixes', text: 'The most important actions to take first, ordered by impact, so you know exactly where to start.' },
+  { icon: 'route', title: 'Security Roadmap', text: 'A practical, step-by-step plan to strengthen your security over time as the business grows.' },
+];
+
+const why = [
+  { icon: 'users', title: 'Built for Business Owners', text: 'We explain risks and recommendations in plain language, focused on business impact rather than technical jargon.' },
+  { icon: 'shield', title: 'Security Expertise', text: 'Our team works in cyber security and post-quantum security, helping organisations protect what matters.' },
+  { icon: 'atom', title: 'Ready for What Comes Next', text: 'Through Sthitha Exodia, we bring a forward-looking view that includes quantum-era risks to encryption.' },
+  { icon: 'route', title: 'Practical and Prioritised', text: 'You get advice that fits your size and budget, with clear priorities rather than a long list of everything.' },
+];
+
+const faqs = [
+  { q: 'Do I need technical knowledge to take part?', a: 'No. The consultation is designed for business owners and leaders. We explain everything in simple terms and focus on what matters to your business.' },
+  { q: 'How long does the consultation take?', a: 'The first conversation usually takes around an hour. The time needed for the assessment depends on the size and needs of your business, and we will agree this with you in advance.' },
+  { q: 'Is the consultation online or in person?', a: 'We can meet online, and in person where practical. Let us know your preference when you book.' },
+  { q: 'Is my information kept confidential?', a: 'Yes. Everything you share with us is treated as confidential and is used only to provide the consultation.' },
+  { q: 'What size of business is this for?', a: 'The consultation suits small and medium-sized businesses as well as growing companies. It is especially useful if you do not yet have a dedicated security team.' },
+  { q: 'Will you fix the issues for us?', a: 'The consultation gives you a clear action plan. If you would like further support with putting it into practice, we can discuss the options with you.' },
+];
+
+const concerns = [
+  'General security health check',
+  'Ransomware',
+  'Phishing and email fraud',
+  'AI deepfake or voice-clone scams',
+  'Cloud and data protection',
+  'Vendor and supplier risk',
+  'Staff awareness',
+  'Compliance and incident response',
+  'Encryption and quantum readiness',
+  'Other',
+];
+
+const times = [
+  'Weekday morning (9 am – 12 pm)',
+  'Weekday afternoon (12 pm – 4 pm)',
+  'Weekday evening (4 pm – 7 pm)',
+  'Saturday',
+  'Flexible',
+];
+
+const jsonLd = [
+  {
+    '@type': 'Service',
+    name: 'Cyber Security Consultancy',
+    serviceType: 'Cyber security consultation',
+    provider: { '@id': new URL('/#organization', Astro.site).href },
+    areaServed: 'IN',
+    audience: { '@type': 'BusinessAudience', name: 'Company owners, founders, directors and growing businesses' },
+    description: 'One-to-one cyber security consultation for business owners, covering modern threats, common vulnerabilities and a prioritised security roadmap.',
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<Base
+  title="Cyber Security Consultancy for Business Owners | Sthitha"
+  description="Book a one-to-one cyber security consultation with Sthitha Quantum Innovations. Understand your risks, fix what matters first and get a clear security roadmap."
+  jsonLd={jsonLd}
+>
+  <div class="frame">
+    <section class="page-hero">
+      <div class="page-hero-body">
+        <div>
+          <span class="eyebrow" data-fade style="display:block;margin-bottom:18px">Cyber Security Consultancy</span>
+          <h1 data-reveal>Know Your Business Is Protected</h1>
+          <p class="page-hero-lede" data-fade style="--d:250ms">A one-to-one security consultation for business owners. We help you understand where your company is exposed, what to fix first and how to stay protected as you grow, explained in plain language.</p>
+          <div class="hero-actions" data-fade style="--d:350ms">
+            <a class="btn btn-light" href="#contact-form">Book a Consultation</a>
+            <a class="btn btn-dark" href="#areas">What We Cover</a>
+          </div>
+        </div>
+        <div class="page-hero-visual" aria-hidden="true"><canvas data-visual="protect"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Who it's for -->
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Who It's For</span>
+        <h2 data-reveal>For the People Responsible for the Business</h2>
+        <p data-fade style="--d:200ms">You do not need an IT background. If you are accountable for your company, its customers and its data, this consultation is for you.</p>
+      </div>
+      <div class="cells" style="--cols:4">
+        {audience.map((a, i) => (
+          <div class="cell" data-fade style={`--d:${i * 80}ms`}>
+            <Icon name={a.icon} class="lead" />
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Modern threats -->
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Modern Threats</span>
+        <h2 data-reveal>The Risks Businesses Face Today</h2>
+        <p data-fade style="--d:200ms">Cyber attacks are no longer aimed only at large corporations. Businesses of every size are targeted, often because attackers expect weaker defences.</p>
+      </div>
+      <div class="cells">
+        {threats.map((t, i) => (
+          <div class="cell" data-fade style={`--d:${(i % 3) * 80}ms`}>
+            <Icon name={t.icon} class="lead" />
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Common vulnerabilities -->
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Common Vulnerabilities</span>
+        <h2 data-reveal>Where Most Businesses Are Exposed</h2>
+        <p data-fade style="--d:200ms">Most attacks succeed because of simple, everyday gaps. The good news is that many of them can be fixed quickly once you know they are there.</p>
+      </div>
+      <div class="cells">
+        {vulnerabilities.map((v, i) => (
+          <div class="cell" data-fade style={`--d:${(i % 3) * 80}ms`}>
+            <div class="cell-num"><span>0{i + 1}</span></div>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+        <div class="cell cell-fill" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Areas covered -->
+    <section class="section" id="areas">
+      <div class="section-head">
+        <span class="eyebrow is-brand">What the Consultation Covers</span>
+        <h2 data-reveal>Areas You Need to Be Sure Of</h2>
+        <p data-fade style="--d:200ms">We look at your business as a whole. Together, we review each of these areas so you know what is in good shape and what needs attention.</p>
+      </div>
+      <div class="cells">
+        {areas.map((a, i) => (
+          <div class="cell" data-fade style={`--d:${(i % 3) * 80}ms`}>
+            <Icon name={a.icon} class="lead" />
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2 data-reveal>Four Simple Steps</h2>
+        <p data-fade style="--d:200ms">A clear, straightforward process that respects your time.</p>
+      </div>
+      <div class="cells" style="--cols:4">
+        {steps.map((s, i) => (
+          <div class="cell" data-fade style={`--d:${i * 80}ms`}>
+            <div class="cell-num"><span>{s.n}</span></div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- What you get -->
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">What You Get</span>
+        <h2 data-reveal>Clear Answers You Can Act On</h2>
+        <p data-fade style="--d:200ms">You leave the consultation knowing where you stand and what to do next.</p>
+      </div>
+      <div class="cells">
+        {deliverables.map((d, i) => (
+          <div class="cell" data-fade style={`--d:${i * 80}ms`}>
+            <Icon name={d.icon} class="lead" />
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Why Sthitha -->
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Why Sthitha?</span>
+        <h2 data-reveal>Security Advice That Makes Sense</h2>
+        <p data-fade style="--d:200ms">Sthitha Quantum Innovations works on cyber security and post-quantum security. We bring that expertise to business owners in a way that is practical, honest and easy to follow.</p>
+      </div>
+      <div class="cells" style="--cols:4">
+        {why.map((w, i) => (
+          <div class="cell" data-fade style={`--d:${i * 80}ms`}>
+            <Icon name={w.icon} class="lead" />
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq">
+      <div class="faq-intro">
+        <span class="eyebrow">Frequently Asked Questions</span>
+        <h2 data-reveal>Your Questions, Answered</h2>
+        <p data-fade style="--d:200ms">Have a question that is not listed here? Write to us at <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <div class="faq-item">
+            <h3><button class="faq-q" type="button" aria-expanded="false"><span>{f.q}</span><span class="faq-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></h3>
+            <div class="faq-a"><div><p>{f.a}</p></div></div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Booking form -->
+    <section class="contact">
+      <div id="contact-form">
+        <h2 data-reveal>Book Your Consultation</h2>
+        <p class="body" style="margin:0 0 28px;max-width:520px;color:var(--muted);font-size:16px;line-height:24px">Tell us a little about your business and when suits you. We will get back to you to confirm a time.</p>
+        <form id="consultation-form" data-emailjs-form>
+          <label class="field"><span>Full Name *</span><input type="text" name="fullName" placeholder="Your name" autocomplete="name" required /></label>
+          <label class="field"><span>Company *</span><input type="text" name="org" placeholder="Company name" autocomplete="organization" required /></label>
+          <label class="field"><span>Your Role *</span><input type="text" name="role" placeholder="e.g. Owner, Founder, Director" autocomplete="organization-title" required /></label>
+          <label class="field"><span>Email Address *</span><input type="email" name="email" placeholder="you@company.com" autocomplete="email" required /></label>
+          <label class="field"><span>Phone Number *</span><input type="tel" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required /></label>
+          <label class="field"><span>Main Concern *</span>
+            <select name="concern" required>
+              <option value="" selected disabled>Select your main concern</option>
+              {concerns.map((c) => <option value={c}>{c}</option>)}
+            </select>
+          </label>
+          <label class="field"><span>Preferred Time *</span>
+            <select name="preferredTime" required>
+              <option value="" selected disabled>Select a preferred time</option>
+              {times.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </label>
+          <label class="field"><span>Anything Else? (Optional)</span><textarea name="notes" placeholder="Briefly describe your business or what prompted you to get in touch"></textarea></label>
+          <!-- Fields expected by the shared EmailJS template; filled in below from the visible fields. -->
+          <input type="hidden" name="topic" value="Cyber Security Consultation" />
+          <input type="hidden" name="subject" value="Cyber Security Consultation Booking" />
+          <input type="hidden" name="message" value="" />
+          <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          <div class="recaptcha-container">
+            <div class="g-recaptcha" data-sitekey={import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY}></div>
+          </div>
+          <button class="btn btn-light" type="submit">Book a Consultation</button>
+        </form>
+        <p class="form-note" style="margin-top:14px;font-size:13px;line-height:19px;color:var(--dim);max-width:520px">Your details are used only to arrange your consultation. Please do not include passwords or confidential technical information.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="details">
+        <h2 data-reveal>What Happens Next</h2>
+        <ul class="ticks" data-fade>
+          <li>We review your request and reply within one to two working days.</li>
+          <li>We confirm a time that suits you for a one-to-one conversation.</li>
+          <li>We discuss your business, your concerns and how you currently work.</li>
+          <li>You receive a risk summary, priority fixes and a security roadmap.</li>
+        </ul>
+        <ul class="contact-lines" style="margin-top:36px" data-fade>
+          <li><Icon name="mail" /><div><strong>Prefer Email?</strong><a href={`mailto:${company.email}?subject=${encodeURIComponent('Cyber Security Consultation')}`}>{company.email}</a></div></li>
+          <li><Icon name="clock" /><div><strong>Confidential</strong>Everything you share is kept private and used only for your consultation.</div></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <Cta
+    title="Do Not Wait for an Incident to"
+    highlight="Find the Gaps"
+    text="A single conversation can show you where your business is exposed and what to fix first. Book a one-to-one consultation with Sthitha today."
+  >
+    <a class="btn btn-light" href="#contact-form">Book a Consultation</a>
+    <a class="btn btn-dark" href={`mailto:${company.email}`}>{company.email}</a>
+  </Cta>
+</Base>
+
+<script>
+  import '../scripts/contact-form.js';
+
+  // The shared EmailJS template shows a single "message" field, so gather the
+  // booking details into it whenever the visible fields change.
+  const form = document.getElementById('consultation-form') as HTMLFormElement | null;
+  if (form) {
+    const message = form.elements.namedItem('message') as HTMLInputElement;
+    const value = (name: string) => ((form.elements.namedItem(name) as HTMLInputElement | null)?.value || '').trim();
+    const sync = () => {
+      message.value = [
+        `Role: ${value('role')}`,
+        `Phone: ${value('phone')}`,
+        `Main concern: ${value('concern')}`,
+        `Preferred time: ${value('preferredTime')}`,
+        value('notes') && `Notes: ${value('notes')}`,
+      ].filter(Boolean).join('\n');
+    };
+    form.addEventListener('input', sync);
+    form.addEventListener('change', sync);
+    // Capture phase on document runs before the shared EmailJS submit handler on the form.
+    document.addEventListener('submit', (e) => { if (e.target === form) sync(); }, true);
+  }
+</script>
+<script is:inline src="https://www.google.com/recaptcha/api.js" async defer></script>

@@ -355,6 +355,34 @@
       for (i = 1; i <= 20; i++) { t = i / 20; p.push([-0.74, 0.08 - 0.86 * t]); }
       return [p];
     },
+    // browser window and magnifier: web application security assessment
+    vapt: function () {
+      var frame = [[-0.78, -0.58]];
+      bend(run(frame, 0.58, -0.58, 28), 0.78, -0.58, 0.78, -0.38, 12);
+      run(frame, 0.78, 0.42, 44);
+      bend(run(frame, 0.78, 0.62, 12), 0.58, 0.62, 0.38, 0.62, 12);
+      run(frame, -0.58, 0.62, 44);
+      bend(run(frame, -0.78, 0.62, 12), -0.78, 0.42, -0.78, 0.22, 12);
+      run(frame, -0.78, -0.38, 28);
+      bend(run(frame, -0.78, -0.58, 12), -0.58, -0.58, -0.38, -0.58, 12);
+
+      var header = run([[-0.76, -0.3]], 0.76, -0.3, 42);
+      var search = [], i;
+      for (i = 0; i <= 100; i++) {
+        var a = i / 100 * TAU;
+        search.push([0.08 + Math.cos(a) * 0.34, 0.08 + Math.sin(a) * 0.34]);
+      }
+      var handle = run([[0.32, 0.32]], 0.68, 0.68, 16);
+      var details = [
+        run([[-0.53, -0.02]], -0.05, -0.02, 18),
+        run([[-0.53, 0.12]], -0.2, 0.12, 12),
+        run([[-0.53, 0.26]], -0.34, 0.26, 8),
+        run([[-0.5, -0.45]], -0.42, -0.45, 6),
+        run([[-0.3, -0.45]], -0.22, -0.45, 4),
+        run([[-0.08, -0.45]], 0.08, -0.45, 5),
+      ];
+      return [frame, header, details[0], details[1], details[2], details[3], details[4], details[5], search, handle];
+    },
     // two overlapping rings: from classical to post-quantum
     migrate: function () {
       var a = [], b = [], i;
@@ -522,6 +550,7 @@
     burst: burst,
     discover: function () { return outline(['discover']); },
     protect: function () { return outline(['protect']); },
+    vapt: function () { return outline(['vapt']); },
     migrate: function () { return outline(['migrate']); },
     book: function () { return outline(['book']); },
     flask: function () { return outline(['flask']); },

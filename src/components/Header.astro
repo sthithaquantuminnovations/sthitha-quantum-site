@@ -6,12 +6,13 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const within = (...prefixes: string[]) =>
   prefixes.some((p) => path === p || path.startsWith(p + '/')) ? 'page' : undefined;
 
-// One piece of line art per area of work.
-const art: Record<string, string> = {
-  exodia: '<path d="M18 2 4 7.5V17c0 8 5.6 14 14 17 8.4-3 14-9 14-17V7.5L18 2Z"></path><path d="M18 2v32"></path>',
-  academy: '<path d="M3 9.5 18 3l15 6.5-15 6.5L3 9.5Z"></path><path d="M9 13v9c2.5 2.7 5.5 4 9 4s6.5-1.3 9-4v-9M33 9.5V20"></path>',
-  research: '<circle cx="18" cy="18" r="3"></circle><ellipse cx="18" cy="18" rx="16" ry="6.5"></ellipse><ellipse cx="18" cy="18" rx="16" ry="6.5" transform="rotate(60 18 18)"></ellipse><ellipse cx="18" cy="18" rx="16" ry="6.5" transform="rotate(120 18 18)"></ellipse>',
-};
+// "Our Work" dropdown: the initiatives on the left, the services we offer on the right.
+const workIcons: Record<string, string> = { exodia: 'shield', academy: 'book', research: 'atom' };
+const workAreas = areas.filter((area) => area.key in workIcons);
+const services = [
+  { label: 'VAPT Services', sub: 'Application Security Testing', icon: 'scan', href: '/vapt' },
+  { label: 'Cyber Security Consultancy', sub: 'Advice for Business Owners', icon: 'users', href: '/cyber-security-consultancy' },
+];
 ---
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -24,15 +25,21 @@ const art: Record<string, string> = {
 
     <nav class="nav" aria-label="Primary">
       <div class="nav-item has-panel">
-        <a class="nav-link" href="/#work" aria-haspopup="true" aria-expanded="false" aria-current={path === '/exodia' || path === '/research' ? 'page' : undefined}>Our Work<Icon name="chev-down" /></a>
+        <a class="nav-link" href="/#work" aria-haspopup="true" aria-expanded="false" aria-current={within('/exodia', '/research', '/vapt', '/cyber-security-consultancy')}>Our Work<Icon name="chev-down" /></a>
         <div class="nav-panel">
-          <div class="nav-cards">
-            {areas.map((area) => (
-              <a class="nav-card" href={area.href}>
-                <div class="nav-card-art"><svg viewBox="0 0 36 36" set:html={art[area.key]} /></div>
-                <strong>{area.name}</strong><span>{area.title}</span>
-              </a>
-            ))}
+          <div class="nav-split is-work">
+            <div>
+              <span class="eyebrow">Our Work</span>
+              {workAreas.map((area) => (
+                <a class="nav-row" href={area.href}><Icon name={workIcons[area.key]} /><div><strong>{area.name}</strong><span>{area.title}</span></div></a>
+              ))}
+            </div>
+            <div>
+              <span class="eyebrow">Our Services</span>
+              {services.map((s) => (
+                <a class="nav-row" href={s.href}><Icon name={s.icon} /><div><strong>{s.label}</strong><span>{s.sub}</span></div></a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -88,7 +95,13 @@ const art: Record<string, string> = {
   <details class="mm-group">
     <summary>Our Work<Icon name="chev-down" /></summary>
     <div class="mm-list">
-      {areas.map((area) => <a href={area.href}>{area.name}<small>{area.title}</small></a>)}
+      {workAreas.map((area) => <a href={area.href}>{area.name}<small>{area.title}</small></a>)}
+    </div>
+  </details>
+  <details class="mm-group">
+    <summary>Our Services<Icon name="chev-down" /></summary>
+    <div class="mm-list">
+      {services.map((s) => <a href={s.href}>{s.label}<small>{s.sub}</small></a>)}
     </div>
   </details>
   <details class="mm-group">

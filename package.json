@@ -11,6 +11,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "@emailjs/browser": "^5.0.3",
-    "astro": "^7.3.6"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.3.6",
+    "tailwindcss": "^4.3.5"
   }
 }
