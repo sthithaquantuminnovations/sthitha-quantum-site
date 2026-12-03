@@ -11,14 +11,15 @@ interface Props {
   description: string;
   type?: 'website' | 'article';
   publishedTime?: string;
+  socialImage?: string;
   imageAlt?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
 
-const { title, description, type = 'website', publishedTime, imageAlt = 'Sthitha Quantum Innovations logo', jsonLd, noindex = false } = Astro.props;
+const { title, description, type = 'website', publishedTime, socialImage = '/assets/images/og-main.png', imageAlt = 'Sthitha Quantum Innovations social sharing banner', jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
-const ogImage = new URL('/assets/images/sthitha-logo.png', Astro.site);
+const ogImage = new URL(socialImage, Astro.site);
 
 const organization: Record<string, unknown> = {
   '@type': 'Organization',

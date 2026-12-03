@@ -14,7 +14,7 @@ export const company = {
       mapQuery: 'Landmark Towers, MG Road, Bangalore, Karnataka 560001, India',
     },
   ],
-  email: 'sthithaquantuminnovations@gmail.com',
+  email: 'contact@sthithaquantum.com',
   // Add the official profile URLs here; a link only appears once its URL is set.
   social: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/sthitha-quantum-innovations-pvt-ltd' },
