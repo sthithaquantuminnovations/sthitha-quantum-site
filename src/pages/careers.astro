@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+
+const reasons = [
+  'Work with emerging technologies.',
+  'Learn about Quantum Computing and AI.',
+  'Explore Post-Quantum Cryptography and Cybersecurity.',
+  'Collaborate with passionate professionals.',
+  'Gain exposure to research, innovation and technology.',
+];
+
+const audience = [
+  'Students and fresh graduates',
+  'Aspiring developers',
+  'Quantum computing enthusiasts',
+  'Cybersecurity learners',
+  'AI and technology enthusiasts',
+  'Individuals interested in research and innovation',
+];
+
+const areas = [
+  'Quantum Computing',
+  'Post-Quantum Cryptography',
+  'Artificial Intelligence',
+  'Cybersecurity',
+  'Research and Innovation',
+  'Web Development',
+];
+---
+
+<Base
+  title="Careers and Internships | Sthitha Quantum Innovations"
+  description="Explore learning and career interests at Sthitha Quantum Innovations across quantum computing, post-quantum cryptography, AI, cybersecurity and research."
+>
+  <div class="frame">
+    <section class="page-hero">
+      <div class="page-hero-body">
+        <div>
+          <span class="eyebrow" data-fade style="display:block;margin-bottom:18px">Careers &amp; Internships</span>
+          <h1 data-reveal>Build Your Future with Sthitha</h1>
+          <p class="page-hero-lede" data-fade style="--d:250ms">Explore opportunities to learn, grow and contribute to emerging technologies. At Sthitha Quantum Innovations, we welcome curious minds, passionate learners and aspiring professionals interested in shaping the future of technology.</p>
+          <div class="hero-actions" data-fade style="--d:350ms">
+            <a class="btn btn-light" href="/contact">Get in Touch</a>
+          </div>
+        </div>
+        <div class="page-hero-visual" aria-hidden="true"><canvas data-visual="growth"></canvas></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Why Join Sthitha?</span>
+        <h2 data-reveal>Learn and Contribute Across Emerging Technologies</h2>
+      </div>
+      <ul class="ticks" data-fade style="padding:0 var(--pad) 64px;max-width:760px">
+        {reasons.map((reason) => <li>{reason}</li>)}
+      </ul>
+    </section>
+
+    <section class="split top">
+      <div>
+        <span class="eyebrow">Who Can Apply?</span>
+        <h2 data-reveal>Curious Minds at Every Stage</h2>
+        <p class="body" data-fade style="--d:200ms">We welcome interest from learners and aspiring professionals who want to explore technology, build their knowledge and contribute to a growing field.</p>
+      </div>
+      <ul class="ticks" data-fade style="--d:100ms">
+        {audience.map((person) => <li>{person}</li>)}
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Areas of Interest</span>
+        <h2 data-reveal>Explore What Inspires You</h2>
+      </div>
+      <div class="cells" style="--cols:3">
+        {areas.map((area, i) => (
+          <div class="cell" data-fade style={`--d:${i * 60}ms`}>
+            <div class="cell-num"><span>0{i + 1}</span></div>
+            <h3>{area}</h3>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="split top">
+      <div>
+        <span class="eyebrow">Learning &amp; Growth</span>
+        <h2 data-reveal>Keep Learning Through Shared Experiences</h2>
+      </div>
+      <div>
+        <p class="body" style="margin-top:0" data-fade>Sthitha Quantum Innovations conducts educational activities, technical events, workshops and learning initiatives connected to emerging technologies.</p>
+        <p class="body" data-fade style="--d:100ms">These initiatives include quantum computing education, including courses in Malayalam, and opportunities to explore ideas in quantum computing, cybersecurity, AI and related fields.</p>
+        <p class="body" data-fade style="--d:200ms">Explore <a href="/academy">Sthitha Academy</a> and our <a href="/events">events</a> to learn more about current educational activities.</p>
+      </div>
+    </section>
+  </div>
+
+  <Cta
+    title="Interested in Being Part of Sthitha?"
+    text="Have a passion for technology and innovation? We'd love to hear from you."
+  >
+    <a class="btn btn-light" href="/contact">Contact Us</a>
+  </Cta>
+</Base>

@@ -399,6 +399,20 @@
       }
       return rings;
     },
+    // A learning path: connected milestones rise into a shared horizon.
+    growth: function () {
+      var path = [[-0.82, 0.58]], nodes = [], i;
+      bend(run(path, -0.82, 0.58, 30), -0.38, 0.56, -0.24, 0.18, 40);
+      bend(path, -0.12, -0.12, 0.12, 0.12, 36);
+      bend(path, 0.38, 0.42, 0.5, -0.04, 42);
+      bend(path, 0.68, -0.64, 0.84, -0.66, 34);
+      for (var n = 0; n < 4; n++) {
+        var x = [-0.64, -0.2, 0.34, 0.72][n], y = [0.53, 0.1, 0.33, -0.56][n], ring = [];
+        for (i = 0; i <= 80; i++) { var th = i / 80 * TAU; ring.push([x + Math.cos(th) * 0.075, y + Math.sin(th) * 0.075]); }
+        nodes.push(ring);
+      }
+      return [path].concat(nodes);
+    },
     // open book: two pages bowing away from a centre spine
     book: function () {
       function page(s) { return bend(run(bend([[0, -0.54]], s * 0.4, -0.82, s * 0.92, -0.7, 50), s * 0.92, 0.56, 50), s * 0.4, 0.44, 0, 0.72, 50); }
@@ -555,6 +569,7 @@
     book: function () { return outline(['book']); },
     flask: function () { return outline(['flask']); },
     trio: function () { return outline(['trio']); },
+    growth: function () { return outline(['growth']); },
     // one canvas shared by the three areas; it morphs as the active area changes
     areas: function () {
       var visual = outline(AREAS);
