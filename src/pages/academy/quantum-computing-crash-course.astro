@@ -9,6 +9,9 @@ import More from '../../components/More.astro';
 import { courses } from '../../data/site.js';
 
 const course = courses[0];
+const courseStats = { rating: '4.8', ratings: 26, students: 41, badge: 'Highest Rated' };
+// Add only Udemy reviews supplied or approved by Sthitha; keep empty until then.
+const studentReviews = [];
 
 const topics = [
   { n: '01', title: 'Introduction to Quantum Computing', text: 'Explore what quantum computing is, how it differs from classical computing and why it is an important area of technological research.' },
@@ -81,6 +84,20 @@ const courseLd = {
           <p class="course-kicker" data-fade style="--d:200ms">Qubits to Shor &amp; Grover</p>
           <p class="page-hero-lede" data-fade style="--d:250ms">Understand the fundamentals of quantum computing, from qubits and quantum gates to circuits and important quantum algorithms.</p>
           <p class="page-hero-lede" data-fade style="--d:300ms;margin-top:14px">The Quantum Computing Crash Course by Sthitha Academy introduces learners to the core concepts behind quantum computing and provides a starting point for exploring this emerging field.</p>
+          <div class="course-proof" data-fade style="--d:325ms" aria-label={`Udemy course rating ${courseStats.rating} out of 5 from ${courseStats.ratings} ratings; ${courseStats.students} students enrolled`}>
+            <div class="course-proof-rating">
+              <strong>{courseStats.rating}</strong>
+              <span class="course-proof-stars" aria-label="5 stars">★★★★★</span>
+              <span class="course-proof-count">{courseStats.ratings} ratings</span>
+            </div>
+            <span class="course-proof-divider" aria-hidden="true"></span>
+            <div class="course-proof-students">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.87M14 3.13a4 4 0 0 1 0 7.75M10 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" /></svg>
+              <span><strong>{courseStats.students}</strong> students enrolled</span>
+            </div>
+            <span class="badge course-proof-badge">{courseStats.badge}</span>
+            <span class="course-proof-note">Trusted by learners on Udemy</span>
+          </div>
           <div class="hero-actions" data-fade style="--d:350ms">
             <a class="btn btn-light" href={course.udemy} target="_blank" rel="noopener">Enrol in the Course <Icon name="arrow-ur" /></a>
             <a class="btn btn-dark" href="#topics">Explore Course Topics</a>
@@ -198,6 +215,27 @@ const courseLd = {
         ))}
       </div>
     </section>
+    <!-- Student reviews: populated only with reviews approved by Sthitha. -->
+    <section class="section course-reviews" aria-labelledby="course-reviews-title">
+      <div class="section-head">
+        <span class="eyebrow">Learner Feedback</span>
+        <h2 id="course-reviews-title" data-reveal>Student Reviews</h2>
+        <p data-fade style="--d:200ms">Feedback from learners taking the course on Udemy.</p>
+      </div>
+      {studentReviews.length > 0 ? (
+        <div class="course-review-grid">
+          {studentReviews.map((review) => (
+            <article class="course-review-card">
+              <div class="course-review-stars" aria-label={`${review.rating} out of 5 stars`}>&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>{review.text}</blockquote>
+              <p class="course-review-author">{review.name}</p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="course-review-empty">Approved student reviews will appear here.</div>
+      )}
+    </section>
   </div>
 
   <Cta
@@ -208,3 +246,47 @@ const courseLd = {
     <a class="btn btn-dark" href="/academy">Explore All Courses</a>
   </Cta>
 </Base>
+
+<style>
+  .course-proof {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 22px;
+    padding: 12px 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #ffffff05;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+  .course-proof:hover { border-color: #f5c45155; background: #ffffff08; }
+  .course-proof-rating, .course-proof-students { display: flex; align-items: center; gap: 8px; }
+  .course-proof-rating > strong { font-size: 22px; line-height: 1; color: var(--text); }
+  .course-proof-stars, .course-review-stars { color: #f5c451; letter-spacing: 1px; white-space: nowrap; }
+  .course-proof-count { color: var(--muted); font-size: 12px; }
+  .course-proof-divider { width: 1px; height: 24px; background: var(--line); }
+  .course-proof-students { color: var(--muted); font-size: 13px; }
+  .course-proof-students svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .course-proof-students strong { color: var(--text); }
+  .course-proof-badge { color: #f5c451; background: #f5c45112; border-color: #f5c45135; white-space: nowrap; }
+  .course-proof-note { flex-basis: 100%; margin-top: -5px; color: var(--dim); font-size: 11px; }
+  .course-reviews { padding-bottom: 72px; }
+  .course-reviews .section-head { padding-bottom: 28px; }
+  .course-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-inline: var(--pad); }
+  .course-review-card, .course-review-empty { border: 1px solid var(--line); border-radius: 8px; background: #ffffff04; }
+  .course-review-card { padding: 22px; transition: border-color 180ms ease, transform 180ms ease; }
+  .course-review-card:hover { border-color: #ffffff35; transform: translateY(-2px); }
+  .course-review-card blockquote { margin: 14px 0; color: var(--muted); line-height: 1.6; }
+  .course-review-author { color: var(--text); font-size: 13px; }
+  .course-review-empty { margin-inline: var(--pad); padding: 22px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 700px) {
+    .course-proof { gap: 10px 12px; padding: 11px 12px; }
+    .course-proof-divider { height: 20px; }
+    .course-proof-students { font-size: 12px; }
+    .course-review-grid { grid-template-columns: 1fr; }
+    .course-reviews { padding-bottom: 52px; }
+  }
+</style>
