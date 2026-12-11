@@ -215,14 +215,13 @@ const courseLd = {
         ))}
       </div>
     </section>
-    <!-- Student reviews: populated only with reviews approved by Sthitha. -->
-    <section class="section course-reviews" aria-labelledby="course-reviews-title">
-      <div class="section-head">
-        <span class="eyebrow">Learner Feedback</span>
-        <h2 id="course-reviews-title" data-reveal>Student Reviews</h2>
-        <p data-fade style="--d:200ms">Feedback from learners taking the course on Udemy.</p>
-      </div>
-      {studentReviews.length > 0 ? (
+    {studentReviews.length > 0 && (
+      <section class="section course-reviews" aria-labelledby="course-reviews-title">
+        <div class="section-head">
+          <span class="eyebrow">Learner Feedback</span>
+          <h2 id="course-reviews-title" data-reveal>Student Reviews</h2>
+          <p data-fade style="--d:200ms">Feedback from learners taking the course on Udemy.</p>
+        </div>
         <div class="course-review-grid">
           {studentReviews.map((review) => (
             <article class="course-review-card">
@@ -232,10 +231,8 @@ const courseLd = {
             </article>
           ))}
         </div>
-      ) : (
-        <div class="course-review-empty">Approved student reviews will appear here.</div>
-      )}
-    </section>
+      </section>
+    )}
   </div>
 
   <Cta
@@ -276,12 +273,11 @@ const courseLd = {
   .course-reviews { padding-bottom: 72px; }
   .course-reviews .section-head { padding-bottom: 28px; }
   .course-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-inline: var(--pad); }
-  .course-review-card, .course-review-empty { border: 1px solid var(--line); border-radius: 8px; background: #ffffff04; }
+  .course-review-card { border: 1px solid var(--line); border-radius: 8px; background: #ffffff04; }
   .course-review-card { padding: 22px; transition: border-color 180ms ease, transform 180ms ease; }
   .course-review-card:hover { border-color: #ffffff35; transform: translateY(-2px); }
   .course-review-card blockquote { margin: 14px 0; color: var(--muted); line-height: 1.6; }
   .course-review-author { color: var(--text); font-size: 13px; }
-  .course-review-empty { margin-inline: var(--pad); padding: 22px; color: var(--muted); font-size: 14px; }
   @media (max-width: 700px) {
     .course-proof { gap: 10px 12px; padding: 11px 12px; }
     .course-proof-divider { height: 20px; }
